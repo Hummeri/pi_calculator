@@ -1,0 +1,4 @@
+# ninja log v6
+0	235	1775919472956699077	CMakeFiles/pi_calculator.dir/src/main.cpp.o	21902bfe60d1c24
+2	327	1775919486687776299	CMakeFiles/pi_calculator.dir/src/monte_carlo.cpp.o	aba466d3db283596
+327	375	1775919487013759512	pi_calculator	ea9262be32c87d7b
