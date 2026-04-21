@@ -1,10 +1,16 @@
 # ninja log v6
-3	1641	1776313485818173289	CMakeFiles/pi_calculator.dir/src/main.cpp.o	21902bfe60d1c24
-2	360	1776306782476515430	CMakeFiles/pi_calculator.dir/src/monte_carlo.cpp.o	aba466d3db283596
-1642	1710	1776313487457186096	pi_calculator	ea9262be32c87d7b
-3	1822	1776326946547187585	CMakeFiles/pi_calculator.dir/src/main.cpp.o	21902bfe60d1c24
-1822	1891	1776326948366197021	pi_calculator	ea9262be32c87d7b
-2	1529	1776327005174491662	CMakeFiles/pi_calculator.dir/src/main.cpp.o	21902bfe60d1c24
-1529	1589	1776327006702499588	pi_calculator	ea9262be32c87d7b
-2	1518	1776327015116543226	CMakeFiles/pi_calculator.dir/src/main.cpp.o	21902bfe60d1c24
-1518	1581	1776327016632551090	pi_calculator	ea9262be32c87d7b
+3	1554	1776606337991697053	CMakeFiles/pi_calculator.dir/src/main.cpp.o	21902bfe60d1c24
+3	352	1776328707063234074	CMakeFiles/pi_calculator.dir/src/monte_carlo.cpp.o	aba466d3db283596
+1554	1618	1776606339542706600	pi_calculator	ea9262be32c87d7b
+3	1646	1776752590959216492	CMakeFiles/pi_calculator.dir/src/main.cpp.o	21902bfe60d1c24
+1646	1706	1776752592602226731	pi_calculator	ea9262be32c87d7b
+2	1539	1776754692423661745	CMakeFiles/pi_calculator.dir/src/main.cpp.o	21902bfe60d1c24
+1539	1594	1776754693960671504	pi_calculator	ea9262be32c87d7b
+3	1563	1776754846311638850	CMakeFiles/pi_calculator.dir/src/main.cpp.o	21902bfe60d1c24
+1563	1638	1776754847871648755	pi_calculator	ea9262be32c87d7b
+3	1509	1776754867163771245	CMakeFiles/pi_calculator.dir/src/main.cpp.o	21902bfe60d1c24
+1510	1568	1776754868670780813	pi_calculator	ea9262be32c87d7b
+3	1493	1776754880289854585	CMakeFiles/pi_calculator.dir/src/main.cpp.o	21902bfe60d1c24
+1493	1549	1776754881779864046	pi_calculator	ea9262be32c87d7b
+2	1479	1776755186177796768	CMakeFiles/pi_calculator.dir/src/main.cpp.o	21902bfe60d1c24
+1479	1535	1776755187654806146	pi_calculator	ea9262be32c87d7b

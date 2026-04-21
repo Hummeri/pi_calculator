@@ -46,67 +46,61 @@ public:
 
 class ChudnovskyAlgorithm : public PiAlgorithm {
 private:
-    int iterations;
+    int terms;  // Number of Chudnovsky series terms (iterations)
 
 public:
-    explicit ChudnovskyAlgorithm(int terms) : iterations(terms) {}
+    explicit ChudnovskyAlgorithm(int termCount) : terms(termCount) {}
 
     std::string getName() const override { return "Chudnovsky Algorithm"; }
 
     mp_type calculate() override {
-        mp_type sum("0");
+        mp_type sum = mp_type("0");
         
-        // ✅ CORRECT CONSTANT C = (640320² + 744)
-        const mp_type C = boost::multiprecision::pow(mp_type("640320.0"), 2) + mp_type("744");
-        const mp_type sqrtC = boost::multiprecision::sqrt(C);
-
-        // ✅ CORRECT CONSTANT MULTIPLIER
-        const mp_type constant = mp_type("426880.0") * sqrtC;
-
-        for (int k = 0; k < iterations; ++k) {
-            mp_type term = computeTerm(k, C);
-
+        // FIX: Use integer loop variable for factorial computation
+        for (int k = 0; k < terms; ++k) {
+            // Compute each term of the Chudnovsky series
+            mp_type K = static_cast<mp_type>(k);
+            
+            // Numerator: (6k)! * (13591409 + 545140134k)
+            mp_type numFactorial = computeFactorial(6 * k);
+            mp_type linearTerm = mp_type("13591409") + mp_type("545140134") * K;
+            mp_type numerator = numFactorial * linearTerm;
+            
+            // Denominator: (3k)! * (k!)^3 * (640320)^(3k+3/2)
+            mp_type denomFactorial = computeFactorial(3 * k);
+            mp_type kFactCubed = pow(computeFactorial(k), mp_type("3"));
+            
+            // FIX: Use integer arithmetic for power calculation
+            mp_type CPower = boost::multiprecision::pow(mp_type("640320"), 3 * K + mp_type("1.5"));
+            
+            mp_type denominator = denomFactorial * kFactCubed * CPower;
+            
+            // Compute term with (-1)^k sign
+            mp_type term = numerator / denominator;
+            
+            // Apply alternating sign BEFORE adding to sum
             if (k % 2 == 1) {
-                sum -= term;
-            } else {
-                sum += term;
+                term *= -mp_type(1);
             }
+            
+            sum += term;
         }
 
-        return constant / sum;
+        // THE CHUDNOVSKY FORMULA: π = 1 / (12 * sum)
+        return mp_type("1") / (mp_type("12") * sum);  
     }
 
 private:
-    mp_type factorial(int n) {
-        mp_type result = mp_type(1.0);
-        for (int i = 2; i <= n; ++i) {
-            result *= i;
+    // FIX: Use integer loop variable for factorial computation
+    mp_type computeFactorial(int n) {
+        mp_type result = mp_type(1);
+        for (int i = 2; i <= n; ++i) {  // FIXED: int, not mp_type!
+            result *= mp_type(i);
         }
         return result;
     }
-
-    mp_type computeTerm(int k, const mp_type& C) {
-        mp_type K = static_cast<mp_type>(k);
-
-        // Handle k=0 case properly
-        if (k == 0) {
-            return factorial(0); // returns 1.0
-        }
-
-        mp_type numFactorial = factorial(6 * k);
-        mp_type linearTerm = 13591409.0 + 545140134.0 * K;
-        mp_type numerator = numFactorial * linearTerm;
-        mp_type denomFactorial = factorial(3 * k);
-        mp_type kFactCubed = pow(factorial(k), 3.0);
-        
-        // ✅ Use correct C in power calculation
-        mp_type CPower = boost::multiprecision::pow(C, 3.0 * k + 1.5);
-
-        mp_type denominator = denomFactorial * kFactCubed * CPower;
-
-        return numerator / denominator;
-    }
 };
+
 
 class PiRunner {
 private:
@@ -126,7 +120,7 @@ public:
 
             mp_type result = algo->calculate();
 
-            std::cout << "Result: " << result << "\n";
+            std::cout << "Result: " << result.str() << "\n"; // added .str() to result to show more digits of pi
             std::cout << "------------------------------------------\n";
         }
     }
