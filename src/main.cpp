@@ -6,7 +6,7 @@
 #include <boost/multiprecision/cpp_dec_float.hpp>
 #include <stdexcept>
 
-using mp_type = boost::multiprecision::cpp_dec_float_50;
+using mp_type = boost::multiprecision::cpp_dec_float_50; 
 
 class PiAlgorithm {
 public:
