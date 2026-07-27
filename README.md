@@ -1,6 +1,9 @@
 # C++ Pi project
+This code uses Chudnovsky Algorithm and Monte Carlo method to calculate the digits of pi.
+
 Personal project created as a proof-of-concept to experiment vibe-coding with local LLMs, and to learn about CMake.
 currently "works" but shows multiple issues due to lack of optimization.
+
 
 I had fun exploring the power and limitation of local llms while making this, and have no further plans to fix this.
 
