@@ -1,4 +1,4 @@
-# C++ Pi project
+# C++ pi_calculator project
 This code uses Chudnovsky Algorithm and Monte Carlo method to calculate the digits of pi.
 
 Personal project created as a proof-of-concept to experiment vibe-coding with local LLMs, and to learn about CMake.
