@@ -1,3 +1,0 @@
-/home/pdc/wdir/pi_caculator/build/CMakeFiles/pi_calculator.dir
-/home/pdc/wdir/pi_caculator/build/CMakeFiles/edit_cache.dir
-/home/pdc/wdir/pi_caculator/build/CMakeFiles/rebuild_cache.dir
